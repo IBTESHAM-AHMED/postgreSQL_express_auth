@@ -1,18 +1,17 @@
-import  config  from "./config";
 import express, { type Application, type Request, type Response } from "express"
-import { Pool } from 'pg';
+import { initDB,pool } from "./db";
 
 
 const app: Application = express()
 const port = 5000
 
-
-
-
-initDB();
 app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
+
+initDB();
+
+
 
 
 app.get('/', (req: Request, res: Response) => {
