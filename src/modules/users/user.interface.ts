@@ -3,4 +3,7 @@ name: string;
 email: string;
 password: string;
 age?: number|null;
+is_Active?: boolean;
 }
+
+export type IUpdateUser = Partial<Omit<IUser, "email">>;

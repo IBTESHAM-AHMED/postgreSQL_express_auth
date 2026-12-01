@@ -1,5 +1,5 @@
 import { pool } from "../../db";
-import type { IUser } from "./user.interface";
+import type { IUpdateUser, IUser } from "./user.interface";
 
 
 //* Create User Service
@@ -37,7 +37,7 @@ const getSingleUserFromDB = async (id: string) => {
     return result;
 }
 //* Update user service
-const updateUserFromDB = async (payload: any, id: string) => {
+const updateUserFromDB = async (payload: IUpdateUser, id: string) => {
     const { name, password, age, is_Active } = payload;
     const result = await pool.query(`
       UPDATE users
