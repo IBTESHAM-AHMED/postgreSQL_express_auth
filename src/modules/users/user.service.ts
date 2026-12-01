@@ -1,6 +1,8 @@
 import { pool } from "../../db";
 import type { IUser } from "./user.interface";
 
+
+//* Create User Service
 const createUserIntoDB = async (payload: IUser) => {
 
     const { name, email, password, age } = payload;
@@ -18,14 +20,14 @@ const createUserIntoDB = async (payload: IUser) => {
 
 }
 
-
+//* Retrieve all user service
 const getAllUsersFromDB = async () => {
     const result = await pool.query(`
     SELECT * FROM users
     `);
     return result;
 }
-
+//* Retrieve single user service
 const getSingleUserFromDB = async (id: string) => {
     const result = await pool.query(`
         SELECT * FROM users WHERE id=$1;
@@ -34,7 +36,7 @@ const getSingleUserFromDB = async (id: string) => {
     );
     return result;
 }
-
+//* Update user service
 const updateUserFromDB= async(payload: any, id: string)=>{
      const { name, password, age, is_Active } = payload;
         const result = await pool.query(`

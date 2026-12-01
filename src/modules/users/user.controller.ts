@@ -3,11 +3,11 @@ import { pool } from "../../db";
 import { userService } from './user.service';
 
 
-//? CREATE user function
+//? CREATE user controller
 const createUser = async (req: Request, res: Response) => {
     try {
         //* route->userService
-        const result = await userService.createUserIntoDB(req.body);
+        const result = await userService.createUserIntoDB(req.body); // sends to DB service
 
         res.status(201).json({
             success: true,
@@ -23,10 +23,10 @@ const createUser = async (req: Request, res: Response) => {
     }
 
 }
-//? GET all users function
+//? GET all users controller
 const getAllUsers = async (req: Request, res: Response) => {
     try {
-        const result = await userService.getAllUsersFromDB();
+        const result = await userService.getAllUsersFromDB(); // sends to DB service
         res.status(200).json({
             success: true,
             message: "Users retrieved successfully!!",
@@ -41,12 +41,12 @@ const getAllUsers = async (req: Request, res: Response) => {
         });
     }
 }
-
+//? GET Single user controller
 const getSingleUser = async (req: Request, res: Response) => {
     try {
         const { id } = req.params; // get id from URL
 
-        const result = await userService.getSingleUserFromDB(id as string);
+        const result = await userService.getSingleUserFromDB(id as string); // sends to DB service
 
 
         // console.log(result);
@@ -69,12 +69,12 @@ const getSingleUser = async (req: Request, res: Response) => {
     }
 
 }
-
+//? PUT Update User controller
 const updateUser = async (req: Request, res: Response) => {
 
     try {
         const { id } = req.params;
-       const result = await userService.updateUserFromDB(req.body,id as string);
+       const result = await userService.updateUserFromDB(req.body,id as string); // sends to DB service
 
         // console.log(result);
         if (result.rowCount === 0) {
