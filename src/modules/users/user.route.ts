@@ -18,4 +18,7 @@ router.get("/:id", userController.getSingleUser);
 //* PUT Update User
 router.put("/:id", userController.updateUser);
 
+//* DELETE User
+router.delete("/:id", userController.deleteUser);
+
 export const userRoute = router;

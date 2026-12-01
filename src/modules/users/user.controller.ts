@@ -74,7 +74,7 @@ const updateUser = async (req: Request, res: Response) => {
 
     try {
         const { id } = req.params;
-       const result = await userService.updateUserFromDB(req.body,id as string); // sends to DB service
+        const result = await userService.updateUserFromDB(req.body, id as string); // sends to DB service
 
         // console.log(result);
         if (result.rowCount === 0) {
@@ -99,5 +99,35 @@ const updateUser = async (req: Request, res: Response) => {
     }
 
 }
+//? DELETE User controller
+const deleteUser = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        const result = await userService.deleteUserFromDB(id as string);
 
-export const userController = { createUser, getAllUsers, getSingleUser, updateUser }
+        // console.log(result); //? shows  rowCount: 0, meaning deleted nothing
+        if (result.rowCount === 0) {
+            res.status(404).json(
+                {
+                    success: false,
+                    message: "User not Found"
+                });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "User Deleted successfully!",
+            // data: result.rows[0], no need cz deleted
+        });
+    } catch (error: any) {
+        res.status(500).json(
+            {
+                success: false,
+                message: error?.message,
+                error: error,
+            });
+    }
+
+}
+
+export const userController = { createUser, getAllUsers, getSingleUser, updateUser, deleteUser }

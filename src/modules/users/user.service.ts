@@ -37,9 +37,9 @@ const getSingleUserFromDB = async (id: string) => {
     return result;
 }
 //* Update user service
-const updateUserFromDB= async(payload: any, id: string)=>{
-     const { name, password, age, is_Active } = payload;
-        const result = await pool.query(`
+const updateUserFromDB = async (payload: any, id: string) => {
+    const { name, password, age, is_Active } = payload;
+    const result = await pool.query(`
       UPDATE users
       SET
       name=COALESCE($1,name),
@@ -49,14 +49,24 @@ const updateUserFromDB= async(payload: any, id: string)=>{
       updated_at=NOW()
       WHERE id=$5 RETURNING *
       `,
-            [name ?? null, password ?? null, age ?? null, is_Active ?? null, id],
-        );
-        return result;
+        [name ?? null, password ?? null, age ?? null, is_Active ?? null, id],
+    );
+    return result;
+}
+//* Delete user service
+const deleteUserFromDB = async(id: string) => {
+    const result = await pool.query(`
+    DELETE FROM users WHERE id=$1
+    
+    `, [id]);
+    return result;
 }
 
+// * all listed userservice query funtions
 export const userService = {
     createUserIntoDB,
     getAllUsersFromDB,
     getSingleUserFromDB,
-    updateUserFromDB
+    updateUserFromDB,
+    deleteUserFromDB
 }
