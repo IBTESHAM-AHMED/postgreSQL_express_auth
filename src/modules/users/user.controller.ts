@@ -4,7 +4,7 @@ import { userService } from './user.service';
 
 
 //? CREATE user function
-const createUser= async (req: Request, res: Response) => {
+const createUser = async (req: Request, res: Response) => {
     try {
         //* route->userService
         const result = await userService.createUserIntoDB(req.body);
@@ -24,7 +24,7 @@ const createUser= async (req: Request, res: Response) => {
 
 }
 //? GET all users function
-const getAllUsers= async (req: Request, res: Response) => {
+const getAllUsers = async (req: Request, res: Response) => {
     try {
         const result = await userService.getAllUsersFromDB();
         res.status(200).json({
@@ -41,4 +41,63 @@ const getAllUsers= async (req: Request, res: Response) => {
         });
     }
 }
-export const userController={createUser,getAllUsers}
+
+const getSingleUser = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params; // get id from URL
+
+        const result = await userService.getSingleUserFromDB(id as string);
+
+
+        // console.log(result);
+        if (result.rows.length === 0) {
+            throw new Error("User not found!");   // jumps straight to catch
+        }
+        res.status(200).json({
+            success: true,
+            message: "user retrieved successfully!",
+            data: result.rows[0],
+        })
+
+    } catch (error: any) {
+
+        res.status(500).json({
+            success: false,
+            message: error?.message,
+            error: error,
+        });
+    }
+
+}
+
+const updateUser = async (req: Request, res: Response) => {
+
+    try {
+        const { id } = req.params;
+       const result = await userService.updateUserFromDB(req.body,id as string);
+
+        // console.log(result);
+        if (result.rowCount === 0) {
+            res.status(404).json(
+                {
+                    success: false,
+                    message: "User not Found"
+                });
+        }
+        res.status(200).json({
+            success: true,
+            message: "User Updated successfully!",
+            data: result.rows[0],
+        })
+    } catch (error: any) {
+
+        res.status(500).json({
+            success: false,
+            message: error?.message,
+            error: error,
+        });
+    }
+
+}
+
+export const userController = { createUser, getAllUsers, getSingleUser, updateUser }

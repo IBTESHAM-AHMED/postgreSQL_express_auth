@@ -4,10 +4,16 @@ import { userController } from "./user.controller";
 
 const router = Router();
 
-// /api/v1/users/ -REGISTER user
+// Here "/"="/api/v1/users/"" 
+//* -REGISTER user
 router.post("/", userController.createUser); //sends to controller 
 
 //* GET all users
 router.get("/",userController.getAllUsers );
+
+//* GET Single Users
+router.get("/:id", userController.getSingleUser);
+
+router.put("/:id", userController.updateUser);
 
 export const userRoute = router;
