@@ -17,7 +17,8 @@ const createUserIntoDB = async (payload: IUser) => {
     `,
         [name, email, hashPassword, age]
     );
-    delete result.rows[0].password; // removes password from the obj
+    //* removes password from the obj
+    delete result.rows[0].password; 
     //* result->controller
     return result;
 
