@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import { pool } from "../../db";
+import jwt from "jsonwebtoken";
 
 const loginUserIntoDB = async (payload: {
     email: string;
@@ -13,21 +14,35 @@ const loginUserIntoDB = async (payload: {
         `,
         [email]
     )
+    const userData = user.rows[0]; // data of the row that matches the email
     // console.log(user.rows[0]);  // shows user data 
     if (user.rowCount === 0) {
         throw new Error(" Invalid credentials")
     }
-    // TODO Check if the password match
-    const matchPassword = await bcrypt.compare(password, user.rows[0].password);
+    // TODO: Check if the password match
+    const matchPassword = await bcrypt.compare(password, userData.password);
     if (!matchPassword) {
         throw new Error(" Invalid password")
     }
     // TODO: Check the user status
-    if (!user.rows[0].is_active) {
+    if (!userData.is_active) {
         throw new Error("Access Denied !!!!")
     }
-    // TODO Genarate JWT Token
-    // const accessToken = 
+    // TODO: Genarate JWT Token
+    //* JWT(JSON Web Token), a signed "ID card" the server gives the user after login.
+    const jwtPayload = {
+        id: userData.id,
+        name: userData.name,
+        email: userData.email,
+    }
+    const accessToken = jwt.sign(
+        jwtPayload, // the data
+        "sadsasda", { // secret key: only your server should know it
+        expiresIn: "1h"// stops working after 1 hour
+    });
+    delete userData.password;
+    return {accessToken, user: userData};
+
 }
 
 export const authService = {
