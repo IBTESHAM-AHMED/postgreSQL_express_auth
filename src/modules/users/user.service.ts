@@ -1,20 +1,23 @@
 import { pool } from "../../db";
 import type { IUpdateUser, IUser } from "./user.interface";
+import bcrypt from "bcryptjs";
 
 
 //* Create User Service
 const createUserIntoDB = async (payload: IUser) => {
 
     const { name, email, password, age } = payload;
+    const hashPassword =  await bcrypt.hash(password,10);
 
+    // console.log(hashPassword); //$2b$10$OxdmOX81p8Y
     const result = await pool.query(`
     INSERT INTO users(name, email, password, age)
     VALUES ($1,$2,$3,$4)
     RETURNING *
     `,
-        [name, email, password, age]
+        [name, email, hashPassword, age]
     );
-
+    delete result.rows[0].password; // removes password from the obj
     //* result->controller
     return result;
 
@@ -58,7 +61,7 @@ const deleteUserFromDB = async(id: string) => {
     const result = await pool.query(`
     DELETE FROM users WHERE id=$1
     
-    `, [id]);
+    `, [id]);// $1 = blank slot, [id] = value for the slot
     return result;
 }
 
